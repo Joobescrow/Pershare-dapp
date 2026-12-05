@@ -1,6 +1,6 @@
 'use client';
 
-// PerShare — Providers
+// PerShare: Providers
 // Reown AppKit + wagmi + React Query
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -54,13 +54,13 @@ createAppKit({
   projectId,
   metadata: {
     name: 'PerShare',
-    description: 'Group pooling on BNB Chain — pool, send & distribute automatically',
+    description: 'Group pooling on BNB Chain: pool, validate and distribute automatically',
     url: 'https://pershare.org',
     icons: ['/pershare_logo.png']
   },
   themeMode: 'dark',
   themeVariables: {
-    '--w3m-accent': '#06b6d4',
+    '--w3m-accent': '#22C55E',
     '--w3m-border-radius-master': '2px',
   },
   features: {

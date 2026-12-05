@@ -155,7 +155,7 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
                       padding: '10px',
                       borderRadius: '8px',
                       border: tier === t ? '1px solid var(--purple2)' : '1px solid var(--border)',
-                      background: tier === t ? 'rgba(0, 210, 255, 0.1)' : 'var(--bg)',
+                      background: tier === t ? 'rgba(34, 197, 94, 0.12)' : 'var(--bg)',
                       color: tier === t ? 'var(--purple2)' : 'var(--muted)',
                       cursor: isLocked ? 'not-allowed' : 'pointer',
                       fontWeight: tier === t ? 'bold' : 'normal',
@@ -173,8 +173,8 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
               })}
             </div>
             {showPremiumInfo && (
-              <div style={{ marginTop: '12px', padding: '16px', background: 'rgba(20, 28, 47, 0.4)', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.05)', fontSize: '13px', color: 'var(--muted)', animation: 'fadeIn 0.2s ease' }}>
-                <h4 style={{ color: '#00D2FF', marginBottom: '12px', fontSize: '14px', display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ marginTop: '12px', padding: '16px', background: 'rgba(13, 21, 18, 0.7)', borderRadius: '12px', border: '1px solid rgba(34, 197, 94, 0.22)', fontSize: '13px', color: 'var(--muted)', animation: 'fadeIn 0.2s ease' }}>
+                <h4 style={{ color: '#A3E635', marginBottom: '12px', fontSize: '14px', display: 'flex', justifyContent: 'space-between' }}>
                   <span>Premium Services (Coming Soon)</span>
                   <span style={{ fontSize: '12px', color: 'var(--muted)', fontWeight: 'normal' }}>15k+ USDT pools</span>
                 </h4>
@@ -223,13 +223,13 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
               <label style={{ fontSize: '14px', color: 'var(--muted)' }}>Member Addresses ({members.length})</label>
               <div>
                 <input type="file" id="csv-upload" accept=".csv,.txt" style={{ display: 'none' }} onChange={handleFileUpload} />
-                <label htmlFor="csv-upload" style={{ fontSize: '12px', background: 'rgba(0, 210, 255, 0.1)', padding: '4px 8px', borderRadius: '4px', color: 'var(--purple2)', cursor: 'pointer', fontWeight: 'bold' }}>📁 Import CSV</label>
+                <label htmlFor="csv-upload" style={{ fontSize: '12px', background: 'rgba(34, 197, 94, 0.12)', padding: '4px 8px', borderRadius: '4px', color: 'var(--purple2)', cursor: 'pointer', fontWeight: 'bold' }}>Import CSV</label>
               </div>
             </div>
 
             {/* Pre-SHARE Tip */}
             <div style={{ background: 'var(--surface2)', padding: '12px', borderRadius: '8px', marginBottom: '16px', fontSize: '13px', color: 'var(--muted)', borderLeft: '3px solid var(--purple)' }}>
-              <strong>💡 Pre-SHARE Phase:</strong> Building a large pool? Collect your community's wallet addresses beforehand (via Google Forms, Telegram, etc.), save them in a .csv or .txt file, and upload them all at once using the import button above.
+              <strong>Pre-SHARE Phase:</strong> Building a large pool? Collect your community's wallet addresses beforehand (via Google Forms, Telegram, etc.), save them in a .csv or .txt file, and upload them all at once using the import button above.
             </div>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '150px', overflowY: 'auto', paddingRight: '8px' }}>

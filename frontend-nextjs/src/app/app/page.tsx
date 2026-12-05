@@ -66,14 +66,14 @@ export default function Dashboard() {
         <button 
           onClick={() => setShowCreate(true)}
           style={{ 
-            background: 'linear-gradient(135deg, #06b6d4, #0284c7)', 
-            color: '#fff', 
+            background: 'linear-gradient(135deg, #22C55E, #A3E635)', 
+            color: '#05080A', 
             border: 'none', 
             padding: '10px 24px', 
-            borderRadius: '24px', 
+            borderRadius: '12px', 
             cursor: 'pointer',
             fontWeight: 'bold',
-            boxShadow: '0 4px 14px rgba(6, 182, 212, 0.3)'
+            boxShadow: '0 4px 14px rgba(34, 197, 94, 0.28)'
           }}
         >
           + New SHARE
