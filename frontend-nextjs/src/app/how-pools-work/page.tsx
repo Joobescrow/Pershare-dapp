@@ -1,119 +1,158 @@
 import React from 'react';
+import Link from 'next/link';
+import { PageShell } from '../../components/PageShell';
+import { PoolFlowDiagram } from '../../components/PoolFlowDiagram';
 
 export default function HowPoolsWork() {
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', padding: '120px 24px', fontFamily: 'var(--font-body)' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 800, marginBottom: '24px' }}>How Pools Work</h1>
-        <p style={{ color: 'var(--muted)', fontSize: '18px', lineHeight: 1.6, marginBottom: '48px' }}>
-          Understanding the lifecycle of a PerShare pool.
-        </p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#00D2FF', marginBottom: '12px' }}>1. Creation</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>The Pool Creator defines the target amount, the deadline, the destination address (e.g., an OTC seller), and whitelists the wallet addresses of the members.</p>
+    <PageShell
+      eyebrow="Protocol mechanics"
+      title="How Pools Work"
+      subtitle="A clear breakdown of how up to 50 members pool USDT on BNB Chain, validate transfers together, claim automatic refunds on failure, and split returned tokens pro-rata."
+    >
+      {/* Core Lifecycle */}
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '20px', color: '#A3E635' }}>
+          Pool lifecycle
+        </h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <div style={{ borderLeft: '2px solid #22C55E', paddingLeft: '16px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>1. Create</h3>
+            <p style={{ color: 'var(--muted)', margin: 0 }}>
+              The pool creator defines the USDT target amount, expiration deadline, destination address, validation threshold, and the fixed list of up to 50 member wallets.
+            </p>
           </div>
 
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#10B981', marginBottom: '12px' }}>2. Deposit & Consensus</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Whitelisted members deposit USDT directly into the smart contract. Once the target is reached, members must validate the transfer. If the target is missed before the deadline, everyone can claim a 100% refund.</p>
+          <div style={{ borderLeft: '2px solid #A3E635', paddingLeft: '16px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>2. Fund</h3>
+            <p style={{ color: 'var(--muted)', margin: 0 }}>
+              Members deposit USDT directly into the non-custodial smart contract. Every deposit is recorded on-chain and remains locked until the group reaches consensus.
+            </p>
           </div>
 
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#a78bfa', marginBottom: '12px' }}>3. Group Buy Execution</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Upon consensus, the smart contract automatically transfers the pooled USDT to the destination address. The pool enters Phase 2.</p>
+          <div style={{ borderLeft: '2px solid #BEF264', paddingLeft: '16px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>3. Validate or Refund</h3>
+            <p style={{ color: 'var(--muted)', margin: 0 }}>
+              Once the target is met, members validate the transfer. Reaching the threshold releases USDT to the destination. If the target is missed or consensus is not reached before the deadline, every member claims a 100% refund with zero fee.
+            </p>
           </div>
 
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(0, 210, 255, 0.3)', boxShadow: '0 0 20px rgba(0, 210, 255, 0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#00D2FF', marginBottom: '12px' }}>4. Automatic Redistribution</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>The seller sends the purchased tokens (or assets) back to the PerShare contract. The contract automatically calculates each member's exact fractional share based on their initial deposit, allowing them to claim their tokens instantly.</p>
+          <div style={{ borderLeft: '2px solid #22C55E', paddingLeft: '16px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>4. Pro-Rata Redistribution (when tokens return)</h3>
+            <p style={{ color: 'var(--muted)', margin: 0 }}>
+              For presale purchases or shared allocations, tokens sent back to the PerShare contract are automatically split pro-rata based on each member deposit. Whatever comes back is shared pro-rata, and every member pulls their share independently.
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* ── POOL & PAY (GOODS & SERVICES) ───────────────────────────── */}
-        <div style={{ marginTop: '64px', background: 'rgba(16, 185, 129, 0.06)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '16px', padding: '32px' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 800, marginBottom: '12px' }}>
-            Not buying tokens? <span style={{ color: '#10B981' }}>Pool &amp; Pay</span> for goods &amp; services
-          </h2>
-          <p style={{ color: 'var(--muted)', fontSize: '16px', lineHeight: 1.6, marginBottom: '16px' }}>
-            The same pool works when a group simply needs to pay one vendor together — a bulk order, shared equipment, a group booking, or hiring a contractor. The flow stops at step 2: the USDT is released to the vendor on the group&apos;s approval, and there are no tokens to redistribute (no Phase 2).
-          </p>
-          <ul style={{ color: 'var(--muted)', fontSize: '15px', lineHeight: 1.7, paddingLeft: '20px', margin: 0 }}>
-            <li><strong style={{ color: '#fff' }}>Same safety net:</strong> if the group doesn&apos;t approve before the deadline, everyone is refunded 100%.</li>
-            <li><strong style={{ color: '#fff' }}>One destination:</strong> the vendor receives a single, transparent on-chain payment — no bank, no 20–30% platform cut.</li>
-            <li><strong style={{ color: '#fff' }}>Delivery stays off-chain:</strong> PerShare guarantees the payment logic, not the delivery. Choose a vendor you trust — see <a href="/risks" style={{ color: '#10B981' }}>Risks &amp; Disclaimers</a>.</li>
-          </ul>
-        </div>
-
-        {/* ── WORKED EXAMPLE ──────────────────────────────────────────── */}
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 800, marginTop: '72px', marginBottom: '16px' }}>A worked example <span style={{ fontSize: '15px', color: 'var(--muted)', fontWeight: 500 }}>· Pool &amp; Distribute</span></h2>
-        <p style={{ color: 'var(--muted)', fontSize: '16px', lineHeight: 1.6, marginBottom: '24px' }}>
-          Three members pool <strong style={{ color: '#fff' }}>10,000 USDT</strong> to enter a presale together. The seller sends <strong style={{ color: '#fff' }}>1,000,000 ABC</strong> into the contract. Each member&apos;s share is computed directly from their own deposit:
+      {/* Flow Diagrams */}
+      <section>
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '6px' }}>N-to-1 and N-to-N flows</h2>
+        <p style={{ color: 'var(--muted)', fontSize: '15px', marginBottom: '0' }}>
+          Service and vendor payments finish after the N-to-1 release. Token purchases continue into N-to-N redistribution.
         </p>
-        <pre style={{ background: 'rgba(0,0,0,0.5)', padding: '16px', borderRadius: '10px', color: '#fff', fontSize: '14px', marginBottom: '24px', overflowX: 'auto' }}>
-          <code>yourTokens = totalTokensReceived × yourDeposit ÷ poolTotal</code>
+        <PoolFlowDiagram />
+      </section>
+
+      {/* Pool & Pay */}
+      <section className="ps-card-accent">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '12px' }}>
+          Pool &amp; Pay for shared services and vendors
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
+          When a group coordinates a single payment to a contractor, audit firm, or supplier, the flow completes once the group validates the transfer. There is no token redistribution phase required.
+        </p>
+        <ul style={{ color: 'var(--muted)', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li><strong style={{ color: '#F4F7F5' }}>Same refund protection:</strong> if the group does not approve before the deadline, every member claims a 100% refund.</li>
+          <li><strong style={{ color: '#F4F7F5' }}>Single transparent transfer:</strong> the vendor receives one verifiable on-chain payment in USDT on BNB Chain.</li>
+          <li><strong style={{ color: '#F4F7F5' }}>Counterparty responsibility:</strong> our contract enforces the pooling and release rules, not off-chain delivery. Review our <Link href="/risks" className="ps-link">Risks &amp; Disclaimers</Link> before participating.</li>
+        </ul>
+      </section>
+
+      {/* Worked Example */}
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '12px' }}>
+          Pro-rata math example
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '16px' }}>
+          Three members pool <strong style={{ color: '#F4F7F5' }}>10,000 USDT</strong> for a shared presale allocation. The counterparty returns <strong style={{ color: '#F4F7F5' }}>1,000,000 TOKEN</strong> into the PerShare contract. Each share is calculated strictly from on-chain deposits:
+        </p>
+        <pre className="ps-code-block" style={{ marginBottom: '20px' }}>
+          <code>yourTokens = totalTokensReceived * yourDeposit / poolTotal</code>
         </pre>
-        <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '24px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '24px' }}>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {[
-            { name: 'Alice', dep: '5,000', pct: '50%', tok: '500,000', color: '#00D2FF' },
-            { name: 'Bob', dep: '3,000', pct: '30%', tok: '300,000', color: '#10B981' },
-            { name: 'Carol', dep: '2,000', pct: '20%', tok: '200,000', color: '#a78bfa' },
-          ].map(m => (
-            <div key={m.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+            { name: 'Member A', dep: '5,000 USDT', pct: '50%', tok: '500,000 TOKEN', color: '#22C55E' },
+            { name: 'Member B', dep: '3,000 USDT', pct: '30%', tok: '300,000 TOKEN', color: '#A3E635' },
+            { name: 'Member C', dep: '2,000 USDT', pct: '20%', tok: '200,000 TOKEN', color: '#BEF264' },
+          ].map((m) => (
+            <div
+              key={m.name}
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                padding: '12px 16px',
+                background: '#05080A',
+                border: '1px solid var(--border)',
+                borderRadius: '10px',
+              }}
+            >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: m.color }} />
-                <span style={{ fontWeight: 600 }}>{m.name}</span>
-                <span style={{ color: 'var(--muted)', fontSize: '13px' }}>{m.dep} USDT · {m.pct}</span>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: m.color, display: 'inline-block' }} />
+                <strong style={{ fontSize: '14px' }}>{m.name}</strong>
+                <span style={{ color: 'var(--muted)', fontSize: '13px' }}>{m.dep} ({m.pct})</span>
               </div>
-              <span style={{ fontWeight: 700, color: m.color }}>{m.tok} ABC</span>
+              <span style={{ fontWeight: 700, fontSize: '14px', color: m.color }}>{m.tok}</span>
             </div>
           ))}
-          <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '14px', color: 'var(--muted)', fontSize: '14px' }}>
-            <span>Auto-distributed pro-rata</span>
-            <span style={{ color: '#10B981', fontWeight: 700 }}>1,000,000 ABC total ✓</span>
-          </div>
         </div>
+      </section>
 
-        {/* ── BEST PRACTICE: MULTISIG PROXY ───────────────────────────── */}
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 800, marginTop: '72px', marginBottom: '16px' }}>Best Practice <span style={{ fontSize: '15px', color: 'var(--muted)', fontWeight: 500 }}>· Multisig for Presales</span></h2>
-        <p style={{ color: 'var(--muted)', fontSize: '16px', lineHeight: 1.6, marginBottom: '24px' }}>
-          When participating in a Presale (ICO, IDO), <strong>never set an external smart contract as the Destination Address</strong>. Here is why combining PerShare with a Multisig wallet (like Safe) is the industry standard:
+      {/* Safe Multisig Proxy Best Practice */}
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '12px' }}>
+          Best practice for presales: use a Safe multisig proxy
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '18px' }}>
+          When joining an external presale or claim portal, never set an external smart contract directly as the destination address. Combine PerShare with a community-controlled Safe multisig wallet:
         </p>
-        
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#00D2FF', marginBottom: '12px' }}>1. The limitation of smart contracts</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Presales are complex. Some push tokens automatically, some require a Web3 wallet to connect and click &quot;Claim&quot;, and others use vesting schedules. A smart contract like PerShare cannot dynamically adapt or click buttons on a third-party website. If you send pooled funds directly to a presale contract, the tokens might get permanently stuck.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ background: '#05080A', border: '1px solid var(--border)', borderRadius: '12px', padding: '18px' }}>
+            <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#22C55E', marginBottom: '6px' }}>1. External claim portals require a wallet</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+              Many presales require connecting a wallet to sign claims across vesting dates. Sending funds directly to an external contract could lock tokens if that contract expects an interactive caller.
+            </p>
           </div>
 
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#a78bfa', marginBottom: '12px' }}>2. The Proxy Solution (Safe)</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>To interact safely with external presales, set your Destination Address to a community-controlled Multisig wallet (e.g., Safe). The Multisig acts as your &quot;human proxy&quot; to buy and claim the tokens on the presale website. While you <em>could</em> use a single personal wallet as the proxy, doing so forces the community to blindly trust one person. A Multisig preserves the decentralized, trustless spirit of your group.</p>
-          </div>
-
-          <div className="glass-panel" style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#10B981', marginBottom: '12px' }}>3. The perfect synergy</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Use <strong>Safe</strong> as your manual arm to securely interact with the presale DApp. Use <strong>PerShare</strong> as your automated accountant: it guarantees the collection phase, automatically refunds members if the goal fails, and mathematically computes the pro-rata distribution once you deposit the acquired tokens back into the pool. <em>(Note: If you are simply paying a vendor directly for OTC assets or services, you don&apos;t need a proxy—just put the vendor&apos;s address directly).</em></p>
+          <div style={{ background: '#05080A', border: '1px solid var(--border)', borderRadius: '12px', padding: '18px' }}>
+            <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#A3E635', marginBottom: '6px' }}>2. Safe multisig acts as your shared operator</h3>
+            <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+              Set a group Safe multisig as the pool destination. Signers execute the presale purchase and claim tranches together, then deposit returned tokens into PerShare for automated pro-rata claims.
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* ── EXTRA MECHANICS ─────────────────────────────────────────── */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', marginTop: '72px' }}>
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#00D2FF', marginBottom: '12px' }}>Vesting &amp; late tranches</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Many presales release tokens over time. When a later tranche arrives, anyone can deposit it into the same pool — the contract increases the total received and every member can claim their additional pro-rata amount. The split stays correct across unlimited tranches.</p>
-          </div>
-          <div className="glass-panel" style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#a78bfa', marginBottom: '12px' }}>Pull pattern &amp; dust</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Each member pulls their own tokens — no batch payout that could fail or be front-run. Integer division can leave microscopic remainders (&quot;dust&quot;); the pool creator can sweep this dust, defined strictly as the total minus the sum of every member&apos;s theoretical claim, so nothing stays locked.</p>
-          </div>
-          <div className="glass-panel" style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#10B981', marginBottom: '12px' }}>Built-in safety net</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>Until the group validates the transfer, the USDT stays locked in the contract. Any doubt before the deadline? Don&apos;t validate — and every member is refunded 100% once the deadline passes. The protocol takes no fee on refunds. Please review the <a href="/risks" style={{ color: '#10B981' }}>Risks &amp; Disclaimers</a> before participating.</p>
-          </div>
+      {/* Extra Mechanics */}
+      <section className="ps-grid-2">
+        <div className="ps-card-static">
+          <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#22C55E', marginBottom: '8px' }}>Vesting &amp; multiple tranches</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+            When later token tranches are deposited into the same pool, our contract updates the total received and tops up every member claim proportionally across unlimited tranches.
+          </p>
         </div>
-      </div>
-    </main>
+        <div className="ps-card-static">
+          <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#A3E635', marginBottom: '8px' }}>Pull pattern &amp; dust handling</h3>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+            Each member pulls their own tokens directly, avoiding batch-transfer bottlenecks. Microscopic rounding remainders (dust) can be swept cleanly by the creator so nothing stays stranded.
+          </p>
+        </div>
+      </section>
+    </PageShell>
   );
 }

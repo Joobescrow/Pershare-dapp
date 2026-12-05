@@ -1,79 +1,106 @@
 import React from 'react';
+import { PageShell } from '../../components/PageShell';
 import { CoFundedEscrowDiagram } from '../../components/CoFundedEscrowDiagram';
+import { PoolFlowDiagram } from '../../components/PoolFlowDiagram';
 
 export default function Whitepaper() {
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', padding: '120px 24px', fontFamily: 'var(--font-body)' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 800, marginBottom: '24px' }}>PerShare Whitepaper</h1>
-        <p style={{ color: 'var(--muted)', fontSize: '18px', lineHeight: 1.6, marginBottom: '48px' }}>
-          Version 1.0 — The Onchain Group Buy Protocol
+    <PageShell
+      eyebrow="Technical specification"
+      title="PerShare Whitepaper"
+      subtitle="Version 1.0: Non-custodial collective pooling and pro-rata distribution protocol on BNB Chain, part of the Joob ecosystem."
+    >
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: '#22C55E' }}>
+          1. Introduction
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          PerShare is a non-custodial smart contract protocol deployed on BNB Chain. We built it so communities, DAOs, and groups of up to 50 members can pool USDT for a shared objective, validate before funds leave the contract, and automatically split returned tokens pro-rata.
         </p>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          Coordinating a group payment usually forces participants to trust one wallet holder to collect funds, pay the counterparty, and manually return allocations. PerShare replaces that single point of trust with audited on-chain rules.
+        </p>
+      </section>
 
-        <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '40px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: '#00D2FF' }}>1. Introduction</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            PerShare is a decentralized, self-custodial smart contract protocol built on the BNB Chain. It enables communities, DAOs and groups of members to safely pool funds for a shared purchase (such as OTC deals or presales) and automates the fractional distribution of the acquired assets.
-          </p>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7 }}>
-            Traditional group buys require trusting a central administrator to hold funds, send them to the seller, and manually distribute the tokens back to contributors. PerShare eliminates this counterparty risk through a dual-phase cryptographic architecture.
-          </p>
-        </div>
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: '#A3E635' }}>
+          2. Phase 1: Capital Collection &amp; Consensus (N-to-1)
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          A pool creator initializes a SHARE with a USDT target, an expiration deadline, a destination address, a validation threshold, and a fixed list of up to 50 member wallets. Members deposit USDT directly into the contract.
+        </p>
+        <ul style={{ color: 'var(--muted)', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', margin: 0 }}>
+          <li><strong style={{ color: '#F4F7F5' }}>Target reached and validated:</strong> once the target is met and the required threshold of members validates the transfer, the contract releases pooled USDT to the destination (minus the tier success fee: 0.5% Social, 1% Standard, or 2% Premium).</li>
+          <li><strong style={{ color: '#F4F7F5' }}>Target missed or unvalidated:</strong> if the deadline passes without release, the pool enters refund mode. Every contributor pulls 100% of their initial deposit with zero protocol fee.</li>
+        </ul>
+      </section>
 
-        <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '40px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: '#10B981' }}>2. Phase 1: Capital Collection & Consensus</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            In the first phase, a Pool Creator initiates a SHARE with a specific USDT target, a deadline, and a designated destination address. Members deposit USDT directly into the tamper-proof contract.
-          </p>
-          <ul style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px', paddingLeft: '20px' }}>
-            <li><strong>Target Reached:</strong> If the pool hits its target, a predefined threshold of members must validate the transfer. Once consensus is reached, the funds are sent to the destination.</li>
-            <li><strong>Target Missed:</strong> If the deadline passes without the target being met, the pool automatically switches to refund mode. Members withdraw 100% of their initial deposit. No fees are taken.</li>
-          </ul>
-        </div>
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: '#BEF264' }}>
+          3. Phase 2: Token Reception &amp; Pro-Rata Split (N-to-N)
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          When a pool finances a presale purchase or shared token allocation, returned tokens are deposited into the PerShare contract. Whatever comes back is shared pro-rata according to each member recorded deposit:
+        </p>
+        <pre className="ps-code-block" style={{ marginBottom: '16px' }}>
+          <code>totalOwed = (totalTokensReceived * userContribution) / poolTotal</code>
+        </pre>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          Members call the claimDistribution function to pull their exact share directly. Multiple vesting tranches are supported automatically by the same accounting formula.
+        </p>
+      </section>
 
-        <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '40px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: '#a78bfa' }}>3. Phase 2: Token Reception & Auto-Distribution</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            The core innovation of PerShare lies in Phase 2. Once the OTC seller receives the USDT, they send the agreed-upon tokens (e.g., presale tokens) back to the PerShare contract.
-          </p>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            The protocol employs a perfectly pro-rata fractionalization engine. The math is simple and immutable:
-          </p>
-          <pre style={{ background: 'rgba(0,0,0,0.5)', padding: '16px', borderRadius: '8px', color: '#fff', fontSize: '14px', marginBottom: '16px', overflowX: 'auto' }}>
-            <code>totalOwed = (totalTokensReceived * userContribution) / poolTotal</code>
-          </pre>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7 }}>
-            Members simply call the `claimDistribution` function to pull their exact share of the tokens. Late token tranches (vesting) are fully supported.
-          </p>
-        </div>
+      <section>
+        <PoolFlowDiagram />
+      </section>
 
-        <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '40px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: '#f59e0b' }}>4. Security & Edge Cases</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            <strong>Hermetic Token Registry:</strong> To prevent cross-pool token contamination, a token contract can only be bound to a single SHARE in its lifetime via the `expectedToken` immutable registry.
-          </p>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7 }}>
-            <strong>Dust Sweeping:</strong> Division rounding in Solidity can leave microscopic token fractions (dust) in the contract. PerShare allows the creator to sweep this dust, defined strictly as `totalTokens - sum(theoreticalClaims)`.
-          </p>
-        </div>
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: '#22C55E' }}>
+          4. Security &amp; Edge Cases
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          <strong style={{ color: '#F4F7F5' }}>Hermetic Token Registry:</strong> to prevent cross-pool token overlap, an expected token contract can only be bound to a single SHARE through the immutable expectedToken registry.
+        </p>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          <strong style={{ color: '#F4F7F5' }}>Dust Sweeping:</strong> integer division in Solidity can leave microscopic remainders. The pool creator can sweep strictly defined dust (totalTokens minus the sum of theoretical claims) so no residual fraction stays locked.
+        </p>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          <strong style={{ color: '#F4F7F5' }}>Audit &amp; Multisig Ownership:</strong> contracts are audited by SpyWolf (
+          <a href="https://spywolf.co/audits/PerShare_Audit.pdf" target="_blank" rel="noreferrer" className="ps-link">
+            view PDF report
+          </a>
+          ) and owned by the JoobEscrow Safe 3/5 multisig (
+          <a href="https://bscscan.com/address/0x872F979aa868145bE3c3A6EA787614BE2A18C7f7" target="_blank" rel="noreferrer" className="ps-mono ps-link">
+            0x872F979aa868145bE3c3A6EA787614BE2A18C7f7
+          </a>
+          ).
+        </p>
+      </section>
 
-        <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '40px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', marginBottom: '32px' }}>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '16px', color: '#00D2FF' }}>5. Part of the Joob Ecosystem</h2>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, marginBottom: '16px' }}>
-            PerShare is the collective building block of the <a href="https://www.joobescrow.com" target="_blank" rel="noreferrer" style={{ color: '#00D2FF' }}>Joob ecosystem</a>: JoobEscrow secures a deal between two parties, PerShare lets many members fund one goal together.
-          </p>
-          <ul style={{ color: 'var(--muted)', lineHeight: 1.7, paddingLeft: '20px' }}>
-            <li><strong>One token, JOOB:</strong> no separate PerShare token. From the JOOB TGE, JOOB holders above a threshold pay 0% fees on PerShare, and JOOB governance extends to PerShare parameters.</li>
-            <li><strong>Next step:</strong> pools that directly fund a JoobEscrow escrow, so a group can co-fund a deal that is only paid on delivery (new audit before deployment).</li>
-          </ul>
-          <p style={{ color: 'var(--muted)', lineHeight: 1.7, margin: '16px 0' }}>
-            <strong>Co-funded escrow (planned).</strong> Several sponsors or community members pool funds on PerShare, and the pool opens a JoobEscrow escrow as one client. Funds stay locked until the work is delivered and approved by the group. If the deal is cancelled or a dispute goes the group&apos;s way, the refund returns to the pool and each member gets their pro-rata share, in the same currency. Planned with JoobEscrow V5 and PerShare V2; audited before launch.
-          </p>
-          <div style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '12px', padding: '12px' }}>
-            <CoFundedEscrowDiagram />
-          </div>
+      <section className="ps-card-accent">
+        <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '14px', color: '#A3E635' }}>
+          5. Part of the Joob Ecosystem
+        </h2>
+        <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
+          PerShare is the collective pooling layer of the{' '}
+          <a href="https://www.joobescrow.com" target="_blank" rel="noreferrer" className="ps-link">
+            Joob ecosystem
+          </a>
+          . JoobEscrow secures 1-to-1 deals between two parties, while PerShare enables groups of up to 50 members to fund one goal together.
+        </p>
+        <ul style={{ color: 'var(--muted)', paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '18px' }}>
+          <li>
+            <strong style={{ color: '#F4F7F5' }}>One ecosystem token (JOOB):</strong> there is no separate PerShare token. JOOB will serve as the utility token for fee reductions across JoobEscrow and PerShare, governance, and staking.
+          </li>
+          <li>
+            <strong style={{ color: '#F4F7F5' }}>Co-funded escrow (planned):</strong> several sponsors pool funds on PerShare and open a single JoobEscrow escrow as one collective client. Funds stay locked until delivery is approved by the group; if cancelled or disputed, refunds return pro-rata in the same currency. Planned with PerShare V2 and JoobEscrow V5, audited before launch.
+          </li>
+        </ul>
+
+        <div style={{ background: '#05080A', border: '1px solid var(--border)', borderRadius: '12px', padding: '14px' }}>
+          <CoFundedEscrowDiagram />
         </div>
-      </div>
-    </main>
+      </section>
+    </PageShell>
   );
 }

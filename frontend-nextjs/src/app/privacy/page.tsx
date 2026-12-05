@@ -1,49 +1,52 @@
 import React from 'react';
+import { PageShell } from '../../components/PageShell';
 
 export default function Privacy() {
   return (
-    <main style={{ padding: '40px 24px', maxWidth: '800px', margin: '0 auto', lineHeight: 1.6 }}>
-      <header style={{ marginBottom: '40px' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '40px', color: '#fff' }}>Privacy Policy</h1>
-        <p style={{ color: 'var(--muted)', fontSize: '14px' }}>Last updated: June 20, 2026</p>
-      </header>
-
-      <section style={{ marginBottom: '32px', color: 'var(--muted)' }}>
-        <h2 style={{ fontSize: '20px', color: '#fff', marginBottom: '12px' }}>1. Data We Collect</h2>
-        <p>
-          As a Web3 protocol, PerShare values your privacy. We do not require you to create an account, provide your name, 
-          or supply an email address to use our smart contracts. The only data associated with your usage is your public 
-          blockchain address, which is inherently public on the BNB Smart Chain.
+    <PageShell
+      eyebrow="Privacy"
+      title="Privacy Policy"
+      subtitle="How we handle browser preferences and public blockchain data when you visit pershare.org."
+    >
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#F4F7F5', marginBottom: '10px' }}>
+          1. Data We Collect
+        </h2>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          We do not require you to create an account, provide a name, or submit an email address to use our smart contracts. The only identifier associated with on-chain usage is your public BNB Smart Chain wallet address.
         </p>
       </section>
 
-      <section style={{ marginBottom: '32px', color: 'var(--muted)' }}>
-        <h2 style={{ fontSize: '20px', color: '#fff', marginBottom: '12px' }}>2. Cookies and Local Storage</h2>
-        <p>
-          Our website uses minimal cookies and local storage strictly to save your UI preferences (like hiding the introductory guide) 
-          and to maintain your connection to WalletConnect/RainbowKit. We do not use third-party tracking cookies or sell your data to advertisers.
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#F4F7F5', marginBottom: '10px' }}>
+          2. Cookies and Local Storage
+        </h2>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          Our website uses strictly necessary local storage and session preferences to remember your consent choice and maintain your Reown AppKit / WalletConnect wallet connection. We do not use third-party advertising trackers or sell user data.
         </p>
       </section>
 
-      <section style={{ marginBottom: '32px', color: 'var(--muted)' }}>
-        <h2 style={{ fontSize: '20px', color: '#fff', marginBottom: '12px' }}>3. Public Blockchain Data</h2>
-        <p>
-          Please be aware that any transactions made through PerShare are broadcasted to the public BNB Smart Chain. 
-          Information such as your wallet address, transaction amounts, and timestamps are permanently visible on block explorers 
-          (e.g., BscScan) and cannot be deleted by us.
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#F4F7F5', marginBottom: '10px' }}>
+          3. Public Blockchain Data
+        </h2>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          Any transaction signed through PerShare is broadcast to the public BNB Smart Chain. Wallet addresses, amounts, pool actions, and timestamps remain permanently visible on public block explorers and cannot be altered or deleted by us.
         </p>
       </section>
 
-      <section style={{ marginBottom: '32px', color: 'var(--muted)' }}>
-        <h2 style={{ fontSize: '20px', color: '#fff', marginBottom: '12px' }}>4. Contact Us</h2>
-        <p>
-          If you have any questions about this Privacy Policy, please contact us at <a href="mailto:support@pershare.org" style={{ color: 'var(--purple)' }}>support@pershare.org</a>.
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#F4F7F5', marginBottom: '10px' }}>
+          4. Contact Us
+        </h2>
+        <p style={{ color: 'var(--muted)', margin: 0 }}>
+          If you have any questions about this Privacy Policy, contact us at{' '}
+          <a href="mailto:contact@pershare.org" className="ps-link">
+            contact@pershare.org
+          </a>
+          .
         </p>
       </section>
-      
-      <div style={{ marginTop: '48px', textAlign: 'center' }}>
-        <a href="/" style={{ color: 'var(--purple)', textDecoration: 'none', fontWeight: 'bold' }}>&larr; Back to Home</a>
-      </div>
-    </main>
+    </PageShell>
   );
 }

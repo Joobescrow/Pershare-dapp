@@ -1,45 +1,119 @@
 import React from 'react';
+import Link from 'next/link';
+import { PageShell } from '../../components/PageShell';
+
+const LIVE_CONTRACTS = [
+  {
+    label: 'PerShare Social (0.5% success fee)',
+    address: '0x646D044703a80E424E20fe78d10ED624383Fa303',
+  },
+  {
+    label: 'PerShare Standard (1% success fee)',
+    address: '0x35B4BAf4Af02151A76e4e00eA3411EDe495f463a',
+  },
+  {
+    label: 'PerShare Premium (2% success fee)',
+    address: '0xCA962143652fC02476501f5d32901E5aaaC9F1aD',
+  },
+  {
+    label: 'Owner & Fee Recipient (JoobEscrow Safe 3/5)',
+    address: '0x872F979aa868145bE3c3A6EA787614BE2A18C7f7',
+  },
+];
 
 export default function Security() {
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', padding: '120px 24px', fontFamily: 'var(--font-body)' }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 5vw, 48px)', fontWeight: 800, marginBottom: '24px' }}>Security & Trust</h1>
-        <p style={{ color: 'var(--muted)', fontSize: '18px', lineHeight: 1.6, marginBottom: '48px' }}>
-          Code is law. How PerShare protects your funds.
+    <PageShell
+      eyebrow="Security & verification"
+      title="Security & Contracts"
+      subtitle="How we structure non-custodial group pooling on BNB Chain, backed by an independent SpyWolf audit and JoobEscrow Safe 3/5 multisig governance."
+    >
+      <section className="ps-grid-2">
+        <div className="ps-card-static">
+          <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#22C55E', marginBottom: '10px' }}>
+            Non-custodial by design
+          </h2>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+            We never take custody of user deposits. Contributions, collective validations, refunds, and pro-rata distributions are enforced strictly by our smart contracts on BNB Chain. Nobody on our team can redirect or withdraw pooled funds.
+          </p>
+        </div>
+
+        <div className="ps-card-static">
+          <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#A3E635', marginBottom: '10px' }}>
+            Audited by SpyWolf
+          </h2>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '12px' }}>
+            Our deployed contracts were audited by SpyWolf, with no critical vulnerabilities outstanding in the report. An audit lowers risk but never removes it completely; we invite every user to read the report directly.
+          </p>
+          <a
+            href="https://spywolf.co/audits/PerShare_Audit.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="ps-link"
+            style={{ fontSize: '14px' }}
+          >
+            Read SpyWolf Audit Report (PDF) &rarr;
+          </a>
+        </div>
+
+        <div className="ps-card-static">
+          <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#BEF264', marginBottom: '10px' }}>
+            JoobEscrow Safe 3/5 Multisig
+          </h2>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '12px' }}>
+            Contract ownership and protocol fee reception are controlled by the JoobEscrow 3/5 Safe multisig rather than a single private key. For emergencies, an admin pause can temporarily halt contract actions, but it can never seize or divert deposits.
+          </p>
+          <a
+            href="https://bscscan.com/address/0x872F979aa868145bE3c3A6EA787614BE2A18C7f7"
+            target="_blank"
+            rel="noreferrer"
+            className="ps-link"
+            style={{ fontSize: '14px' }}
+          >
+            Inspect Safe 3/5 on BscScan &rarr;
+          </a>
+        </div>
+
+        <div className="ps-card-static">
+          <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#22C55E', marginBottom: '10px' }}>
+            Automatic Refunds &amp; Hermetic Registry
+          </h2>
+          <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
+            Failed or expired pools return 100% of deposited USDT with zero fee. Once an expected token is assigned to a pool via the immutable expectedToken registry, it stays isolated to that pool to prevent cross-pool overlap.
+          </p>
+        </div>
+      </section>
+
+      {/* Verified Contracts */}
+      <section className="ps-card-static">
+        <h2 style={{ fontSize: '21px', fontWeight: 700, marginBottom: '8px' }}>
+          Deployed BNB Chain contracts
+        </h2>
+        <p style={{ color: 'var(--muted)', fontSize: '14px', marginBottom: '20px' }}>
+          Always verify contract addresses directly on BscScan before signing any transaction.
         </p>
 
-        <div style={{ display: 'grid', gap: '32px' }}>
-          <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#10B981', marginBottom: '12px' }}>Self-Custodial by Design</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>
-              PerShare never takes custody of your money. Deposits, consensus validations and pro-rata distributions are governed by the smart contracts on BNB Chain — the team cannot redirect or withdraw your funds to itself. For emergencies, an admin pause can temporarily halt transactions (see <a href="/risks" style={{ color: '#00D2FF' }}>Risks &amp; Disclaimers</a>); it can never seize or divert deposits.
-            </p>
-          </div>
-
-          <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#00D2FF', marginBottom: '12px' }}>Audited by SpyWolf</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>
-              The PerShare contracts were audited by SpyWolf. The latest report (R2) lists no critical vulnerabilities outstanding. An audit reduces risk but never guarantees the absence of bugs — read the full report and judge for yourself:{' '}
-              <a href="https://spywolf.co/audits/PerShare_Audit.pdf" target="_blank" rel="noreferrer" style={{ color: '#00D2FF' }}>SpyWolf Audit Report (PDF) →</a>
-            </p>
-          </div>
-
-          <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#a78bfa', marginBottom: '12px' }}>Automatic Refunds</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>
-              If a pool fails to reach its target amount before the deadline, the contract automatically enters a refund state. Members can withdraw 100% of their deposited USDT. The protocol takes zero fees on failed or expired pools.
-            </p>
-          </div>
-          
-          <div style={{ background: 'rgba(20, 28, 47, 0.4)', padding: '32px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-            <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#f59e0b', marginBottom: '12px' }}>Hermetic Token Registry</h3>
-            <p style={{ color: 'var(--muted)', lineHeight: 1.6 }}>
-              To prevent any overlap or "cross-pool" theft, once an expected token is assigned to a pool for distribution, it is permanently locked to that pool in the `expectedToken` registry. No other pool can claim or distribute those tokens.
-            </p>
-          </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {LIVE_CONTRACTS.map((item) => (
+            <div key={item.address} className="ps-contract-row">
+              <span style={{ fontWeight: 600, fontSize: '14px', color: '#F4F7F5' }}>{item.label}</span>
+              <a
+                href={`https://bscscan.com/address/${item.address}`}
+                target="_blank"
+                rel="noreferrer"
+                className="ps-mono ps-link"
+                style={{ fontSize: '13px' }}
+              >
+                {item.address}
+              </a>
+            </div>
+          ))}
         </div>
-      </div>
-    </main>
+
+        <p style={{ color: 'var(--muted)', fontSize: '13px', marginTop: '20px', marginBottom: 0 }}>
+          Before joining any pool, also review our <Link href="/risks" className="ps-link">Risks &amp; Disclaimers</Link>.
+        </p>
+      </section>
+    </PageShell>
   );
 }
