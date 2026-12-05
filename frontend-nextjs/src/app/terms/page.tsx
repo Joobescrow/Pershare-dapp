@@ -1,5 +1,6 @@
 import React from 'react';
 import { PageShell } from '../../components/PageShell';
+import { ImportantNotice } from '../../components/ImportantNotice';
 
 const TERMS_SECTIONS = [
   {
@@ -43,6 +44,7 @@ export default function Terms() {
       title="Terms of Use"
       subtitle="General conditions for accessing the PerShare web interface and interacting with our BNB Chain smart contracts."
     >
+      <ImportantNotice />
       {TERMS_SECTIONS.map((sec) => (
         <section key={sec.title} className="ps-card-static">
           <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#F4F7F5', marginBottom: '10px' }}>

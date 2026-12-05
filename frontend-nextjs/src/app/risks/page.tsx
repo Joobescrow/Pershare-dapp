@@ -1,5 +1,6 @@
 import React from 'react';
 import { PageShell } from '../../components/PageShell';
+import { ImportantNotice } from '../../components/ImportantNotice';
 
 export default function Risks() {
   return (
@@ -8,6 +9,8 @@ export default function Risks() {
       title="Risks & Disclaimers"
       subtitle="Please review these technical and operational risks carefully before creating or joining any PerShare pool."
     >
+      <ImportantNotice />
+
       <section className="ps-card-static">
         <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '8px', color: '#F4F7F5' }}>
           Non-Custodial Software Notice
