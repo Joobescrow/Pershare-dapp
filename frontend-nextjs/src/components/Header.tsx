@@ -1,15 +1,86 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-const NAV_LINKS = [
+const LEARN_LINKS = [
   { href: '/how-pools-work', label: 'How it works' },
-  { href: '/security', label: 'Security' },
   { href: '/whitepaper', label: 'Whitepaper' },
+  { href: '/security', label: 'Security' },
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/risks', label: 'Risks' },
 ];
+
+const JOOB_ECOSYSTEM_URL = 'https://www.joobescrow.com';
+const TELEGRAM_GROUP_URL = 'https://t.me/joobescrow_group';
+const X_URL = 'https://x.com/JoobEscrow';
+
+function usePageMenu(): [boolean, (value: boolean) => void] {
+  const pathname = usePathname();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const setOpen = useCallback((v: boolean) => setOpenOn(v ? pathname : null), [pathname]);
+  return [openOn === pathname, setOpen];
+}
+
+function useDismiss(
+  open: boolean,
+  setOpen: (value: boolean) => void,
+  ref: React.RefObject<HTMLElement | null>
+) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointer = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, setOpen, ref]);
+}
+
+function LearnMenu() {
+  const [open, setOpen] = usePageMenu();
+  const ref = useRef<HTMLDivElement>(null);
+  useDismiss(open, setOpen, ref);
+
+  return (
+    <div className="ps-learn" ref={ref}>
+      <button
+        type="button"
+        className="ps-nav-link ps-learn-btn"
+        aria-expanded={open}
+        aria-controls="learn-menu"
+        onClick={() => setOpen(!open)}
+      >
+        Learn <span aria-hidden="true">&#9662;</span>
+      </button>
+      {open && (
+        <div id="learn-menu" className="ps-learn-menu">
+          {LEARN_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="ps-learn-item"
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 interface HeaderProps {
   walletSlot?: React.ReactNode;
@@ -18,194 +89,120 @@ interface HeaderProps {
 }
 
 export function Header({ walletSlot, onConnectClick, connecting }: HeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = usePageMenu();
+  const headerRef = useRef<HTMLElement>(null);
+  useDismiss(mobileOpen, setMobileOpen, headerRef);
+  const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        background: 'rgba(5, 8, 10, 0.96)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-      }}
-    >
-      <div
-        className="ps-container"
-        style={{
-          height: '76px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '16px',
-        }}
-      >
-        {/* Left: Brand + Ecosystem Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', flexShrink: 0 }}>
-            <img src="/pershare_logo.svg" alt="PerShare logo" width={36} height={36} style={{ width: '36px', height: '36px', display: 'block' }} />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '21px', fontWeight: 700, color: '#F4F7F5', letterSpacing: '-0.02em' }}>
-              Per<span style={{ color: '#22C55E' }}>Share</span>
-            </span>
-          </Link>
+    <div className="ps-header-bar">
+      <header className="ps-header" ref={headerRef}>
+        <Link href="/" className="ps-logo-link">
+          <img
+            src="/pershare_logo.svg"
+            alt="PerShare logo"
+            width={38}
+            height={38}
+            className="ps-logo-img"
+          />
+          <span className="ps-logo-text">
+            Per<span style={{ color: '#22C55E' }}>Share</span>
+          </span>
+        </Link>
 
+        <nav className="ps-nav-center" aria-label="Main">
+          <LearnMenu />
           <a
-            href="https://www.joobescrow.com"
+            href={JOOB_ECOSYSTEM_URL}
             target="_blank"
-            rel="noreferrer"
-            className="ps-eco-badge-desktop"
-            style={{
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '12px',
-              fontWeight: 600,
-              color: '#BEF264',
-              background: 'rgba(34, 197, 94, 0.08)',
-              border: '1px solid rgba(34, 197, 94, 0.24)',
-              borderRadius: '999px',
-              padding: '4px 11px',
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-            }}
+            rel="noopener noreferrer"
+            className="ps-nav-link"
           >
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22C55E', display: 'inline-block' }} />
-            Part of the Joob ecosystem
+            Joob ecosystem
           </a>
-        </div>
-
-        {/* Center: Desktop Nav */}
-        <nav className="ps-desktop-nav" aria-label="Main navigation">
-          {NAV_LINKS.map((item) => (
-            <Link key={item.href} href={item.href} className="ps-nav-link">
-              {item.label}
-            </Link>
-          ))}
         </nav>
 
-        {/* Right: Launch App + Wallet + Mobile Menu */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-          <Link
-            href="/app"
-            prefetch={false}
-            className="ps-desktop-nav ps-btn-primary"
-            style={{ padding: '9px 18px', fontSize: '13px', borderRadius: '10px' }}
-          >
+        <div className="ps-nav-right">
+          <Link href="/app" prefetch={false} className="ps-launch-app">
             Launch App
+            <span className="ps-launch-arrow" aria-hidden="true">&rarr;</span>
           </Link>
 
           {walletSlot ? (
             walletSlot
           ) : (
-            <button
-              type="button"
-              onClick={onConnectClick}
-              style={{
-                background: 'rgba(34, 197, 94, 0.14)',
-                color: '#BEF264',
-                border: '1px solid rgba(34, 197, 94, 0.42)',
-                padding: '9px 16px',
-                borderRadius: '10px',
-                cursor: 'pointer',
-                fontSize: '13px',
-                fontWeight: 700,
-                whiteSpace: 'nowrap',
-                transition: 'all 0.18s ease',
-              }}
-            >
+            <button type="button" onClick={onConnectClick} className="ps-wallet-btn">
               {connecting ? 'Loading...' : 'Connect Wallet'}
             </button>
           )}
 
           <button
             type="button"
-            className="ps-mobile-toggle"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '40px',
-              height: '40px',
-              background: '#0D1512',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              borderRadius: '10px',
-              color: '#F4F7F5',
-              cursor: 'pointer',
-            }}
+            className="ps-burger"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen(!mobileOpen)}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              {menuOpen ? (
-                <path d="M18 6 6 18M6 6l12 12" />
-              ) : (
-                <>
-                  <path d="M3 6h18" />
-                  <path d="M3 12h18" />
-                  <path d="M3 18h18" />
-                </>
-              )}
-            </svg>
+            <span aria-hidden="true">{mobileOpen ? '✕' : '☰'}</span>
           </button>
         </div>
-      </div>
 
-      {/* Mobile Dropdown */}
-      {menuOpen && (
-        <div
-          style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-            background: '#070C09',
-            padding: '16px 20px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-          }}
-        >
-          {NAV_LINKS.map((item) => (
+        {mobileOpen && (
+          <nav id="mobile-menu" className="ps-mobile-menu" aria-label="Mobile">
             <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                color: '#E4ECE7',
-                textDecoration: 'none',
-                fontSize: '15px',
-                fontWeight: 500,
-                padding: '10px 8px',
-                borderRadius: '8px',
-              }}
+              href="/app"
+              prefetch={false}
+              className="ps-mobile-link ps-mobile-link-hot"
+              onClick={closeMobile}
             >
-              {item.label}
+              Launch App
             </Link>
-          ))}
+            <a
+              href={JOOB_ECOSYSTEM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ps-mobile-link"
+              onClick={closeMobile}
+            >
+              Joob ecosystem
+            </a>
 
-          <a
-            href="https://www.joobescrow.com"
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setMenuOpen(false)}
-            style={{
-              color: '#A3E635',
-              textDecoration: 'none',
-              fontSize: '14px',
-              fontWeight: 600,
-              padding: '10px 8px',
-            }}
-          >
-            Part of the Joob ecosystem (joobescrow.com)
-          </a>
+            <span className="ps-mobile-group">Learn</span>
+            {LEARN_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="ps-mobile-link"
+                onClick={closeMobile}
+              >
+                {item.label}
+              </Link>
+            ))}
 
-          <Link
-            href="/app"
-            prefetch={false}
-            onClick={() => setMenuOpen(false)}
-            className="ps-btn-primary"
-            style={{ marginTop: '8px', width: '100%' }}
-          >
-            Launch App
-          </Link>
-        </div>
-      )}
-    </header>
+            <div className="ps-mobile-socials">
+              <a
+                href={TELEGRAM_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-mobile-link"
+                onClick={closeMobile}
+              >
+                Telegram
+              </a>
+              <a
+                href={X_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ps-mobile-link"
+                onClick={closeMobile}
+              >
+                X
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+    </div>
   );
 }

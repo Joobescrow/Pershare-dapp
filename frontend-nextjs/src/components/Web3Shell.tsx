@@ -29,22 +29,7 @@ function ConnectedWalletButton({
 
   if (!isConnected) {
     return (
-      <button
-        type="button"
-        onClick={() => open()}
-        style={{
-          background: 'rgba(34, 197, 94, 0.14)',
-          color: '#BEF264',
-          border: '1px solid rgba(34, 197, 94, 0.42)',
-          padding: '9px 16px',
-          borderRadius: '10px',
-          cursor: 'pointer',
-          fontSize: '13px',
-          fontWeight: 700,
-          whiteSpace: 'nowrap',
-          transition: 'all 0.18s ease',
-        }}
-      >
+      <button type="button" onClick={() => open()} className="ps-wallet-btn">
         Connect Wallet
       </button>
     );
@@ -54,24 +39,7 @@ function ConnectedWalletButton({
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <button
-        type="button"
-        onClick={() => open()}
-        style={{
-          background: '#0D1512',
-          border: '1px solid rgba(34, 197, 94, 0.35)',
-          color: '#F4F7F5',
-          padding: '8px 14px',
-          borderRadius: '10px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          cursor: 'pointer',
-          fontSize: '13px',
-          fontWeight: 700,
-          transition: 'all 0.18s ease',
-        }}
-      >
+      <button type="button" onClick={() => open()} className="ps-wallet-btn">
         <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22C55E', display: 'inline-block' }} />
         {shortAddress}
       </button>
@@ -79,19 +47,7 @@ function ConnectedWalletButton({
       <button
         type="button"
         onClick={() => disconnect()}
-        style={{
-          background: '#0D1512',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
-          color: '#EF4444',
-          width: '36px',
-          height: '36px',
-          borderRadius: '10px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          transition: 'all 0.18s ease',
-        }}
+        className="ps-wallet-disconnect"
         title="Disconnect"
         aria-label="Disconnect wallet"
       >
