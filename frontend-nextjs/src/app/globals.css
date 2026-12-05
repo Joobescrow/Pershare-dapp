@@ -988,3 +988,64 @@ a {
   .pa-tabs { display: flex; }
   .pa-tabs button { flex: 1; }
 }
+
+/* ===== Formulaire de creation de pool (refonte 05/12/2026) ===== */
+.pm-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2,4,5,.78); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pm-dialog { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid rgba(163,230,53,.22); border-radius: 22px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pm-head { display: flex; justify-content: space-between; gap: 16px; padding: 26px 26px 18px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.pm-head h2 { margin: 0 0 6px; font-size: 24px; }
+.pm-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.pm-close { flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; }
+.pm-close:hover { color: var(--text); border-color: rgba(163,230,53,.45); }
+.pm-form { display: flex; flex-direction: column; gap: 18px; padding: 20px 26px 26px; }
+.pm-section { border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 18px; margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pm-section legend { padding: 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+.pm-count { margin-left: 6px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.pm-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pm-tier { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.pm-tier strong { font-size: 15px; }
+.pm-tier-fee { font-size: 12px; color: var(--muted); }
+.pm-tier-note { font-size: 11px; color: var(--gold); }
+.pm-tier.is-selected { border-color: var(--lime); background: rgba(34,197,94,.12); box-shadow: inset 0 0 0 1px rgba(163,230,53,.35); }
+.pm-tier.is-selected strong { color: var(--lime); }
+.pm-tier.is-locked { opacity: .75; }
+.pm-tier:hover { border-color: rgba(163,230,53,.45); }
+.pm-premium { padding: 14px 16px; border-radius: 12px; background: rgba(5,8,10,.6); border: 1px solid rgba(34,197,94,.22); font-size: 13px; color: var(--muted); }
+.pm-premium-head { display: flex; justify-content: space-between; gap: 8px; color: var(--lime); font-weight: 700; margin-bottom: 10px; }
+.pm-premium-head span:last-child { color: var(--muted); font-weight: 500; font-size: 12px; }
+.pm-premium ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
+.pm-premium strong { color: var(--text); }
+.pm-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pm-field > span { font-size: 13px; color: var(--muted); }
+.pm-form input:not([type=checkbox]):not([type=file]) { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 15px; color-scheme: dark; }
+.pm-form input:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(163,230,53,.15); }
+.pm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pm-suffix { position: relative; display: flex; align-items: center; }
+.pm-suffix input { padding-right: 120px !important; }
+.pm-suffix em { position: absolute; right: 12px; font-style: normal; font-size: 13px; color: var(--muted); pointer-events: none; }
+.pm-hint { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.pm-tip { background: var(--surface2); border-left: 3px solid var(--green); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.pm-tip strong { color: var(--text); }
+.pm-link-btn { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--lime); background: rgba(34,197,94,.12); border: 1px solid rgba(163,230,53,.3); padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.pm-members { display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; padding-right: 4px; }
+.pm-member { display: flex; align-items: center; gap: 8px; }
+.pm-member-n { width: 24px; flex-shrink: 0; text-align: right; font-size: 12px; color: var(--muted); }
+.pm-member input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px !important; }
+.pm-remove { flex-shrink: 0; width: 36px; height: 40px; border-radius: 10px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.25); color: #ef4444; cursor: pointer; }
+.pm-add { width: 100%; padding: 10px; border-radius: 10px; border: 1px dashed rgba(163,230,53,.35); background: transparent; color: var(--lime); font-weight: 700; cursor: pointer; }
+.pm-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; border-radius: 14px; background: linear-gradient(180deg, rgba(34,197,94,.10), rgba(13,21,18,.6)); border: 1px solid rgba(163,230,53,.3); }
+.pm-summary div { display: flex; flex-direction: column; gap: 4px; }
+.pm-summary span { font-size: 12px; color: var(--muted); }
+.pm-summary strong { font-size: 15px; }
+.pm-terms { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--border); cursor: pointer; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.pm-terms input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; flex-shrink: 0; }
+.pm-terms a { color: var(--lime); }
+.pm-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.pm-actions .pa-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+@media (max-width: 560px) {
+  .pm-head, .pm-form { padding-left: 16px; padding-right: 16px; }
+  .pm-row, .pm-summary { grid-template-columns: 1fr; }
+  .pm-tiers { gap: 6px; }
+  .pm-tier { padding: 12px 4px; }
+}
