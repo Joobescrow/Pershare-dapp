@@ -27,7 +27,7 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
   const [name, setName] = useState('');
   const [targetAmount, setTargetAmount] = useState('1000');
   const [threshold, setThreshold] = useState('2');
-  const [members, setMembers] = useState<string[]>(['']);
+  const [members, setMembers] = useState<string[]>(['', '']);
   const [destination, setDestination] = useState('');
   const [deadlineDate, setDeadlineDate] = useState(() => {
     const d = new Date();
@@ -111,8 +111,13 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
       toast.error('One or more member addresses are invalid. Make sure they start with 0x and are 42 characters long.');
       return;
     }
-    if (cleanedMembers.length === 0) {
-      toast.error('Please add at least one member address.');
+    // Le contrat exige au moins 2 membres (PerShareV1.sol : "min 2 members") et refuse les doublons.
+    if (cleanedMembers.length < 2) {
+      toast.error('A pool needs at least 2 members. Add a second wallet address.');
+      return;
+    }
+    if (new Set(cleanedMembers.map(m => m.toLowerCase())).size !== cleanedMembers.length) {
+      toast.error('The same address appears twice in the member list.');
       return;
     }
     if (cleanedMembers.length > MAX_MEMBERS) {
