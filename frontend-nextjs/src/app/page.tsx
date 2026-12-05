@@ -440,7 +440,7 @@ export default function Home() {
                 </div>
                 <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '8px' }}>JoobEscrow</h3>
                 <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
-                  Secures bilateral agreements between a client and a provider with on-chain milestone locking and dispute protection.
+                  Secures bilateral agreements between a client and a provider with funds locked on-chain until delivery and dispute protection.
                 </p>
               </div>
 

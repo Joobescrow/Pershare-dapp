@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Can someone remove me from a pool after creation?',
-    a: 'No. Once a SHARE is deployed on-chain, its list of up to 50 members is fixed and cannot be altered. Neither other members nor our team can remove a participant or modify anyone allocation.',
+    a: 'No. Once a SHARE is deployed on-chain, its list of up to 50 members is fixed and cannot be altered. Neither other members nor our team can remove a participant or modify anyone’s allocation.',
   },
   {
     q: 'What are the main use cases for PerShare?',

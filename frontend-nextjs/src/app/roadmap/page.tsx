@@ -14,7 +14,7 @@ const MILESTONES: Milestone[] = [
     text: 'PerShare V1 is live on BNB Chain across three fee tiers (0.5% Social, 1% Standard, 2% Premium), owned by the JoobEscrow 3/5 Safe multisig and independently audited by SpyWolf.',
   },
   {
-    title: 'Production group pooling & redistribution',
+    title: 'Advanced proof of concept',
     status: 'now',
     text: 'Collective pools for up to 50 members in production: on-chain deposits, collective validation before release, automatic 100% refunds on failure, and pro-rata redistribution of returned tokens.',
   },
@@ -32,7 +32,7 @@ const MILESTONES: Milestone[] = [
     ),
   },
   {
-    title: 'PerShare V2: co-funded escrow (planned)',
+    title: 'PerShare V2: co-funded escrow',
     status: 'planned',
     text: 'A group pools funds on PerShare V2 and opens a single JoobEscrow V5 escrow paid only on delivery. If cancelled or disputed, refunds flow back to every contributor pro-rata in the same currency. Planned alongside JoobEscrow V5, with a full security audit before launch.',
   },

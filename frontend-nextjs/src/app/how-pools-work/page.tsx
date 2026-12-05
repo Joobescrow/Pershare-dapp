@@ -40,7 +40,7 @@ export default function HowPoolsWork() {
           <div style={{ borderLeft: '2px solid #22C55E', paddingLeft: '16px' }}>
             <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>4. Pro-Rata Redistribution (when tokens return)</h3>
             <p style={{ color: 'var(--muted)', margin: 0 }}>
-              For presale purchases or shared allocations, tokens sent back to the PerShare contract are automatically split pro-rata based on each member deposit. Whatever comes back is shared pro-rata, and every member pulls their share independently.
+              For presale purchases or shared allocations, tokens sent back to the PerShare contract are split according to each member's deposit: whatever comes back is shared pro-rata, and every member pulls their own share.
             </p>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default function HowPoolsWork() {
         <div className="ps-card-static">
           <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#22C55E', marginBottom: '8px' }}>Vesting &amp; multiple tranches</h3>
           <p style={{ color: 'var(--muted)', fontSize: '14px', margin: 0 }}>
-            When later token tranches are deposited into the same pool, our contract updates the total received and tops up every member claim proportionally across unlimited tranches.
+            When later token tranches are deposited into the same pool, our contract updates the total received and tops up every member's claim proportionally across unlimited tranches.
           </p>
         </div>
         <div className="ps-card-static">

@@ -40,7 +40,7 @@ export default function Whitepaper() {
           3. Phase 2: Token Reception &amp; Pro-Rata Split (N-to-N)
         </h2>
         <p style={{ color: 'var(--muted)', marginBottom: '14px' }}>
-          When a pool finances a presale purchase or shared token allocation, returned tokens are deposited into the PerShare contract. Whatever comes back is shared pro-rata according to each member recorded deposit:
+          When a pool finances a presale purchase or shared token allocation, returned tokens are deposited into the PerShare contract. Whatever comes back is shared pro-rata according to each member's recorded deposit:
         </p>
         <pre className="ps-code-block" style={{ marginBottom: '16px' }}>
           <code>totalOwed = (totalTokensReceived * userContribution) / poolTotal</code>
