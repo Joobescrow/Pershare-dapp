@@ -11,6 +11,7 @@ import {
   getShareStatus, formatUSDT, useHasValidated, useHasValidatedDist, useContribution
 } from '../../hooks/useShare';
 import { toast } from 'sonner';
+import { ADDRESSES } from '../../lib/contract';
 
 function MemberItem({ member, shareId, currentUser, activeTab, isRefunded }: { member: string, shareId: bigint, currentUser?: string, activeTab: 'collecte'|'envoi'|'distribution', isRefunded?: boolean }) {
   const { data: hasValidatedP1 } = useHasValidated(shareId, member as `0x${string}`);
@@ -179,6 +180,31 @@ function SharePageContent() {
           </div>
         </div>
       </div>
+      {/* Preuve publique d'un pool verse (circuit test 0,5 USDT et autres) */}
+      {status === 'sent' && (
+        <div className="pa-proof" style={{ marginTop: 0, marginBottom: '24px' }}>
+          <h3>Paid out on-chain</h3>
+          <p>The group approved and the contract sent the funds to the destination. Share this page as proof, or check every USDT movement of the contract on BscScan.</p>
+          <div className="pa-proof-actions">
+            <button
+              type="button"
+              className="pa-btn pa-btn-primary"
+              onClick={() => { navigator.clipboard.writeText(`https://www.pershare.org/share/?id=${idParam}`); toast.success('Pool link copied.'); }}
+            >
+              Copy pool link
+            </button>
+            <a
+              className="pa-btn pa-btn-ghost"
+              href={`https://bscscan.com/token/${ADDRESSES.bsc.usdt}?a=${ADDRESSES.bsc.perShare}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on BscScan
+            </a>
+          </div>
+        </div>
+      )}
+
       {/* Onglets */}
       <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', borderBottom: '1px solid var(--border)', paddingBottom: '16px' }}>
         <button 

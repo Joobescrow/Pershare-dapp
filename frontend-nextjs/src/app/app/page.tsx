@@ -1,15 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useAccount } from 'wagmi';
 import { useAppKit } from '@reown/appkit/react';
 import { ShareCard } from '../../components/ShareCard';
-import { CreateShareModal } from '../../components/CreateShareModal';
+import { CreateShareModal, CreatePreset } from '../../components/CreateShareModal';
 import { useShareCount, useShare, useUserTotalContribution, formatUSDT } from '../../hooks/useShare';
 
 // Refonte /app (05/12/2026) : meme logique on-chain (hooks inchanges), nouvelle presentation.
 const LATEST = 12;
+const TEST_LINK = '/app/?test=1';
+
+// Circuit test 0,5 USDT : pool preremplie, le wallet connecte est membre 1 et destination.
+function testPreset(address: string): CreatePreset {
+  return { name: 'My 0.5 USDT test', target: '0.5', threshold: '1', members: [address, ''], destination: address, deadlineHours: 24 };
+}
 
 function MyContributionValue({ shareIds, userAddress }: { shareIds: bigint[]; userAddress: string }) {
   const result = useUserTotalContribution(shareIds, userAddress as `0x${string}`);
@@ -51,6 +57,9 @@ function ConnectGate() {
             How pools work
           </Link>
         </div>
+        <p className="pa-test-line">
+          New here? <a href={TEST_LINK}>Try the full flow with 0.5 USDT</a>, refunded to you minus the 1% fee.
+        </p>
 
         <ol className="pa-steps">
           <li>
@@ -84,6 +93,23 @@ function ConnectGate() {
 export default function Dashboard() {
   const { address, isConnected } = useAccount();
   const [showCreate, setShowCreate] = useState(false);
+  const [preset, setPreset] = useState<CreatePreset | undefined>(undefined);
+
+  // /app/?test=1 : ouvre la fenetre de creation preremplie une fois le wallet connecte.
+  useEffect(() => {
+    if (!isConnected || !address) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('test') === '1') {
+      setPreset(testPreset(address));
+      setShowCreate(true);
+      window.history.replaceState(null, '', '/app/');
+    }
+  }, [isConnected, address]);
+
+  const openCreate = (p?: CreatePreset) => {
+    setPreset(p);
+    setShowCreate(true);
+  };
   const [activeTab, setActiveTab] = useState<'dashboard' | 'myShares'>('dashboard');
 
   const { data: shareCount } = useShareCount();
@@ -103,9 +129,14 @@ export default function Dashboard() {
           <h1>Group pools</h1>
           <p className="pa-sub">Fund together, approve together, or get refunded automatically.</p>
         </div>
-        <button type="button" className="pa-btn pa-btn-primary" onClick={() => setShowCreate(true)}>
-          + New pool
-        </button>
+        <div className="pa-top-actions">
+          <button type="button" className="pa-btn pa-btn-ghost" onClick={() => address && openCreate(testPreset(address))}>
+            Try with 0.5 USDT
+          </button>
+          <button type="button" className="pa-btn pa-btn-primary" onClick={() => openCreate()}>
+            + New pool
+          </button>
+        </div>
       </div>
 
       <div className="pa-stats">
@@ -152,7 +183,7 @@ export default function Dashboard() {
         <div className="pa-empty">
           <h2>No pool yet</h2>
           <p>Be the first to create a group pool on BNB Chain. Funds only move when the group agrees.</p>
-          <button type="button" className="pa-btn pa-btn-primary" onClick={() => setShowCreate(true)}>
+          <button type="button" className="pa-btn pa-btn-primary" onClick={() => openCreate()}>
             Create the first pool
           </button>
         </div>
@@ -172,7 +203,7 @@ export default function Dashboard() {
         </>
       )}
 
-      {showCreate && <CreateShareModal onClose={() => setShowCreate(false)} />}
+      {showCreate && <CreateShareModal preset={preset} onClose={() => setShowCreate(false)} />}
     </main>
   );
 }

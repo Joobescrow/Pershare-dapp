@@ -19,20 +19,26 @@ const TIERS: { id: PerShareTier; label: string; fee: string; feePct: number; not
   { id: 'premium', label: 'Premium', fee: '2%', feePct: 2, note: 'Coming soon' },
 ];
 
-export function CreateShareModal({ onClose }: { onClose: () => void }) {
+// Preremplissage optionnel (circuit test 0,5 USDT : /app/?test=1).
+export type CreatePreset = { name?: string; target?: string; threshold?: string; members?: string[]; destination?: string; deadlineHours?: number };
+
+export function CreateShareModal({ onClose, preset }: { onClose: () => void; preset?: CreatePreset }) {
   const { address } = useAccount();
   const isVIP = address ? VIP_WALLETS.includes(address.toLowerCase()) : false;
 
   const { createShare, isPending, isConfirming, isSuccess } = useCreateShare();
-  const [name, setName] = useState('');
-  const [targetAmount, setTargetAmount] = useState('1000');
-  const [threshold, setThreshold] = useState('2');
-  const [members, setMembers] = useState<string[]>(['', '']);
-  const [destination, setDestination] = useState('');
+  const [name, setName] = useState(preset?.name ?? '');
+  const [targetAmount, setTargetAmount] = useState(preset?.target ?? '1000');
+  const [threshold, setThreshold] = useState(preset?.threshold ?? '2');
+  const [members, setMembers] = useState<string[]>(preset?.members ?? ['', '']);
+  const [destination, setDestination] = useState(preset?.destination ?? '');
   const [deadlineDate, setDeadlineDate] = useState(() => {
     const d = new Date();
-    d.setDate(d.getDate() + 7); // Default: 7 days
-    return d.toISOString().slice(0, 16);
+    if (preset?.deadlineHours) d.setHours(d.getHours() + preset.deadlineHours);
+    else d.setDate(d.getDate() + 7); // Default: 7 days
+    // Heure locale du navigateur (datetime-local attend l'heure locale, pas l'UTC).
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   });
   const [tier, setTier] = useState<PerShareTier>('standard');
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -160,13 +166,19 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
         <div className="pm-head">
           <div>
             <span className="pa-kicker">New pool</span>
-            <h2 id="pm-title">Create a group pool</h2>
+            <h2 id="pm-title">{preset ? 'Test PerShare with 0.5 USDT' : 'Create a group pool'}</h2>
             <p>USDT on BNB Chain. Funds move only when the group approves, or everyone is refunded.</p>
           </div>
           <button type="button" className="pm-close" onClick={onClose} disabled={busy} aria-label="Close">✕</button>
         </div>
 
         <form onSubmit={handleSubmit} className="pm-form">
+          {preset && (
+            <div className="pm-tip">
+              <strong>Pre-filled test.</strong> Target 0.5 USDT, you are member 1 and the destination, 1 approval. Paste a second wallet address as member 2 (it does not need to sign), then: create, approve and contribute 0.5 USDT, validate. The payout goes back to you, minus the 1% fee.
+            </div>
+          )}
+
           {/* Palier */}
           <fieldset className="pm-section">
             <legend>Tier</legend>
@@ -229,7 +241,7 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
               <label className="pm-field">
                 <span>Target amount</span>
                 <div className="pm-suffix">
-                  <input required type="number" min="1" step="any" value={targetAmount} onChange={e => setTargetAmount(e.target.value)} />
+                  <input required type="number" min="0.01" step="any" value={targetAmount} onChange={e => setTargetAmount(e.target.value)} />
                   <em>USDT</em>
                 </div>
               </label>
@@ -289,7 +301,7 @@ export function CreateShareModal({ onClose }: { onClose: () => void }) {
           {/* Recapitulatif */}
           <div className="pm-summary">
             <div><span>Tier</span><strong>{tierInfo.label} · {tierInfo.fee}</strong></div>
-            <div><span>Fee if the target is paid out</span><strong>{feeAtPayout.toLocaleString('en-US', { maximumFractionDigits: 2 })} USDT</strong></div>
+            <div><span>Fee if the target is paid out</span><strong>{feeAtPayout.toLocaleString('en-US', { maximumFractionDigits: 4 })} USDT</strong></div>
             <div><span>Fee on refunds</span><strong>0 USDT</strong></div>
           </div>
 

@@ -89,7 +89,7 @@ export default function Home() {
             We built PerShare on BNB Chain so up to 50 members can fund a shared goal together. The group validates before funds move; otherwise everyone receives an automatic full refund. If the goal returns tokens, our contract redistributes them pro-rata.
           </p>
 
-          <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '48px' }}>
+          <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '18px' }}>
             <Link href="/app" prefetch={false} className="ps-btn-primary" style={{ padding: '14px 30px', fontSize: '16px' }}>
               Launch App
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -101,6 +101,9 @@ export default function Home() {
               How it works
             </a>
           </div>
+          <p style={{ margin: '0 0 40px', fontSize: '14px', color: 'var(--muted)' }}>
+            New here? <a href="/app/?test=1" style={{ color: 'var(--lime)', fontWeight: 700 }}>Try the full flow with 0.5 USDT</a>, paid back to you minus the 1% fee.
+          </p>
 
           {/* Trust & Metrics Strip */}
           <div className="ps-grid-4" style={{ width: '100%', maxWidth: '960px' }}>
