@@ -1,149 +1,173 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useAccount } from 'wagmi';
+import { useAppKit } from '@reown/appkit/react';
 import { ShareCard } from '../../components/ShareCard';
 import { CreateShareModal } from '../../components/CreateShareModal';
 import { useShareCount, useShare, useUserTotalContribution, formatUSDT } from '../../hooks/useShare';
 
-function TotalContributionsBadge({ shareIds, userAddress }: { shareIds: bigint[], userAddress: string }) {
+// Refonte /app (05/12/2026) : meme logique on-chain (hooks inchanges), nouvelle presentation.
+const LATEST = 12;
+
+function MyContributionValue({ shareIds, userAddress }: { shareIds: bigint[]; userAddress: string }) {
   const result = useUserTotalContribution(shareIds, userAddress as `0x${string}`);
-  
-  if (!result.data) return null;
-  
-  const total = result.data.reduce((acc, curr) => {
-    if (curr.result) {
-      return acc + (curr.result as bigint);
-    }
-    return acc;
-  }, BigInt(0));
-
-  if (total === BigInt(0)) return null;
-
+  const total = (result.data || []).reduce(
+    (acc, curr) => (curr.result ? acc + (curr.result as bigint) : acc),
+    BigInt(0)
+  );
   return (
-    <div style={{ background: 'var(--purpleDark)', padding: '16px 24px', borderRadius: '12px', marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-      <h3 style={{ margin: 0, color: '#E2E8F0', fontSize: '18px' }}>My Total Contribution</h3>
-      <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#fff' }}>
-        {formatUSDT(total)} <span style={{ fontSize: '16px', color: 'var(--muted)' }}>USDT</span>
-      </div>
-    </div>
+    <>
+      {formatUSDT(total)} <small>USDT</small>
+    </>
   );
 }
 
-function ShareListItem({ id, userAddress, showOnlyMyShares }: { id: bigint, userAddress: string, showOnlyMyShares: boolean }) {
+function ShareListItem({ id, userAddress, showOnlyMyShares }: { id: bigint; userAddress: string; showOnlyMyShares: boolean }) {
   const { data: share } = useShare(id);
-  if (!share) return null;
+  if (!share) return <div className="pa-card pa-card-skeleton" aria-hidden="true" />;
   const isMember = userAddress && share.members.map((m: string) => m.toLowerCase()).includes(userAddress.toLowerCase());
   if (showOnlyMyShares && !isMember) return null;
   return <ShareCard id={id} share={share} userAddress={userAddress} />;
+}
+
+function ConnectGate() {
+  const { open } = useAppKit();
+  return (
+    <main className="pa-page">
+      <section className="pa-gate">
+        <span className="pa-kicker">PerShare App</span>
+        <h1>Your group pools, in one place.</h1>
+        <p className="pa-lead">
+          Connect your wallet to create a pool, fund it with USDT on BNB Chain, approve the payout with your group, or claim
+          your refund and your pro-rata share.
+        </p>
+        <div className="pa-gate-actions">
+          <button type="button" className="pa-btn pa-btn-primary" onClick={() => open()}>
+            Connect Wallet
+          </button>
+          <Link href="/how-pools-work/" className="pa-btn pa-btn-ghost">
+            How pools work
+          </Link>
+        </div>
+
+        <ol className="pa-steps">
+          <li>
+            <span>01</span>
+            <strong>Create</strong>
+            <p>Set the USDT target, the deadline, the destination and up to 50 member wallets.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <strong>Fund</strong>
+            <p>Members deposit USDT into the contract. Nothing moves without the group.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <strong>Approve or refund</strong>
+            <p>The group approves the payout, or everyone claims a 100% refund after the deadline.</p>
+          </li>
+        </ol>
+
+        <ul className="pa-trust" aria-label="Security">
+          <li>Audited by SpyWolf</li>
+          <li>Owned by a 3/5 Safe multisig</li>
+          <li>Non-custodial</li>
+          <li>USDT on BNB Chain</li>
+        </ul>
+      </section>
+    </main>
+  );
 }
 
 export default function Dashboard() {
   const { address, isConnected } = useAccount();
   const [showCreate, setShowCreate] = useState(false);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'myShares'>('dashboard');
-  
+
   const { data: shareCount } = useShareCount();
   const count = shareCount ? Number(shareCount) : 0;
-  
-  // Pagination : only fetch the latest 12 shares to prevent RPC rate limits
-  const maxToFetch = Math.min(count, 12);
+
+  // Pagination : seulement les 12 derniers pools, pour ne pas saturer le RPC.
+  const maxToFetch = Math.min(count, LATEST);
   const shareIds = Array.from({ length: maxToFetch }, (_, i) => BigInt(count - i - 1));
 
-  if (!isConnected) {
-    return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '24px', textAlign: 'center' }}>
-        <h1 style={{ marginBottom: '24px' }}>Connection Required</h1>
-        {/* @ts-ignore */}
-        <appkit-button />
-      </div>
-    );
-  }
+  if (!isConnected) return <ConnectGate />;
 
   return (
-    <main style={{ padding: '40px 24px', maxWidth: '1200px', margin: '0 auto' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
-        <button 
-          onClick={() => setShowCreate(true)}
-          style={{ 
-            background: 'linear-gradient(135deg, #22C55E, #A3E635)', 
-            color: '#05080A', 
-            border: 'none', 
-            padding: '10px 24px', 
-            borderRadius: '12px', 
-            cursor: 'pointer',
-            fontWeight: 'bold',
-            boxShadow: '0 4px 14px rgba(34, 197, 94, 0.28)'
-          }}
-        >
-          + New SHARE
-        </button>
-      </header>
-
-      <div style={{ display: 'flex', gap: '32px', borderBottom: '1px solid var(--border)', marginBottom: '24px' }}>
-        <button
-          onClick={() => setActiveTab('dashboard')}
-          style={{
-            background: 'none', border: 'none', padding: '12px 0', fontSize: '18px', cursor: 'pointer',
-            color: activeTab === 'dashboard' ? '#fff' : 'var(--muted)',
-            borderBottom: activeTab === 'dashboard' ? '2px solid var(--purple2)' : '2px solid transparent',
-            fontWeight: activeTab === 'dashboard' ? 'bold' : 'normal',
-            transition: 'color 0.2s'
-          }}
-        >
-          Latest Pools
-        </button>
-        <button
-          onClick={() => setActiveTab('myShares')}
-          style={{
-            background: 'none', border: 'none', padding: '12px 0', fontSize: '18px', cursor: 'pointer',
-            color: activeTab === 'myShares' ? '#fff' : 'var(--muted)',
-            borderBottom: activeTab === 'myShares' ? '2px solid var(--purple2)' : '2px solid transparent',
-            fontWeight: activeTab === 'myShares' ? 'bold' : 'normal',
-            transition: 'color 0.2s'
-          }}
-        >
-          My SHAREs
+    <main className="pa-page">
+      <div className="pa-top">
+        <div>
+          <span className="pa-kicker">Dashboard</span>
+          <h1>Group pools</h1>
+          <p className="pa-sub">Fund together, approve together, or get refunded automatically.</p>
+        </div>
+        <button type="button" className="pa-btn pa-btn-primary" onClick={() => setShowCreate(true)}>
+          + New pool
         </button>
       </div>
 
-      {activeTab === 'myShares' && count > 0 && address && (
-        <TotalContributionsBadge shareIds={shareIds} userAddress={address as string} />
-      )}
+      <div className="pa-stats">
+        <div className="pa-stat">
+          <span>Pools created</span>
+          <strong>{count}</strong>
+        </div>
+        <div className="pa-stat">
+          <span>Shown here</span>
+          <strong>{maxToFetch}</strong>
+          <em>latest pools</em>
+        </div>
+        <div className="pa-stat pa-stat-accent">
+          <span>My contribution</span>
+          <strong>
+            {address && count > 0 ? <MyContributionValue shareIds={shareIds} userAddress={address} /> : <>0.00 <small>USDT</small></>}
+          </strong>
+          <em>across the pools shown</em>
+        </div>
+      </div>
+
+      <div className="pa-tabs" role="tablist" aria-label="Pools">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'dashboard'}
+          className={activeTab === 'dashboard' ? 'is-active' : ''}
+          onClick={() => setActiveTab('dashboard')}
+        >
+          Latest pools
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'myShares'}
+          className={activeTab === 'myShares' ? 'is-active' : ''}
+          onClick={() => setActiveTab('myShares')}
+        >
+          My pools
+        </button>
+      </div>
 
       {count === 0 ? (
-        <div style={{ padding: '64px 24px', textAlign: 'center', background: 'var(--surface)', borderRadius: '16px', border: '1px dashed var(--border)' }}>
-          <h2 style={{ fontSize: '24px', marginBottom: '16px', color: 'var(--text)' }}>Welcome to PerShare!</h2>
-          <p style={{ color: 'var(--muted)', marginBottom: '32px', maxWidth: '400px', margin: '0 auto 32px' }}>
-            There are no pools on the platform yet. Be the first to create a secure group buy on the BNB Chain.
-          </p>
-          <button 
-            onClick={() => setShowCreate(true)}
-            style={{ 
-              background: 'var(--purple)', 
-              color: '#fff', 
-              border: 'none', 
-              padding: '12px 32px', 
-              borderRadius: '24px', 
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              fontSize: '16px'
-            }}
-          >
-            Create your first SHARE
+        <div className="pa-empty">
+          <h2>No pool yet</h2>
+          <p>Be the first to create a group pool on BNB Chain. Funds only move when the group agrees.</p>
+          <button type="button" className="pa-btn pa-btn-primary" onClick={() => setShowCreate(true)}>
+            Create the first pool
           </button>
         </div>
       ) : (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '24px' }}>
+          <div className="pa-grid">
             {shareIds.map((id) => (
               <ShareListItem key={id.toString()} id={id} userAddress={address as string} showOnlyMyShares={activeTab === 'myShares'} />
             ))}
           </div>
-          {activeTab === 'dashboard' && count > 12 && (
-             <div style={{ textAlign: 'center', marginTop: '32px' }}>
-               <p style={{ color: 'var(--muted)' }}>Showing the 12 most recent pools. Older pools are archived.</p>
-             </div>
+          {activeTab === 'myShares' && (
+            <p className="pa-note">Only pools where your wallet is a member are listed, among the {maxToFetch} latest.</p>
+          )}
+          {activeTab === 'dashboard' && count > LATEST && (
+            <p className="pa-note">Showing the {LATEST} most recent pools. Older pools stay on-chain and open from their direct link.</p>
           )}
         </>
       )}

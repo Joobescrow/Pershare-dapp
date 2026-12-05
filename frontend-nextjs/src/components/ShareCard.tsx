@@ -1,70 +1,66 @@
 import Link from 'next/link';
 import { getShareProgress, getShareStatus, formatUSDT, useContribution } from '../hooks/useShare';
 
+const STATUS_LABEL: Record<string, string> = {
+  active: 'Open',
+  sent: 'Paid out',
+  refunded: 'Refunded',
+  expired: 'Expired',
+};
+
+function formatDeadline(deadline: bigint, status: string) {
+  const d = new Date(Number(deadline) * 1000);
+  const date = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  return status === 'active' ? `Ends ${date}` : `Ended ${date}`;
+}
+
 export function ShareCard({ id, share, userAddress }: { id: bigint; share: any; userAddress?: string }) {
+  const { data: myContribution } = useContribution(id, (userAddress as `0x${string}`) || '0x0000000000000000000000000000000000000000');
   if (!share) return null;
 
   const status = getShareStatus(share);
-  const progress = getShareProgress(share);
-  const { data: myContribution } = useContribution(id, (userAddress as `0x${string}`) || '0x0000000000000000000000000000000000000000');
+  const progress = Math.min(getShareProgress(share), 100);
 
   return (
-    <Link href={`/share?id=${id.toString()}`} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
-      <div style={{
-        background: 'var(--surface)',
-        border: '1px solid var(--border)',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        borderRadius: '12px',
-        padding: '24px',
-        transition: 'all 0.2s ease',
-        cursor: 'pointer'
-      }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
-        <h3 style={{ margin: 0, fontSize: '18px' }}>{share.name}</h3>
-        <span style={{ 
-          fontSize: '12px', 
-          padding: '4px 8px', 
-          borderRadius: '4px',
-          background: status === 'active' ? 'var(--purpleDark)' : 'var(--surface2)',
-          color: status === 'active' ? '#E2E8F0' : 'var(--muted)',
-          fontWeight: 'bold'
-        }}>
-          {status.toUpperCase()}
-        </span>
-      </div>
-      
-      <div style={{ marginBottom: '16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', color: 'var(--muted)', marginBottom: '8px' }}>
-          <span>{formatUSDT(share.totalReceived)} USDT collected</span>
-          <span>Target: {formatUSDT(share.targetAmount)} USDT</span>
-        </div>
-        <div style={{ width: '100%', height: '6px', background: 'var(--surface2)', borderRadius: '3px', overflow: 'hidden' }}>
-          <div style={{ 
-            height: '100%', 
-            width: `${Math.min(progress, 100)}%`, 
-            background: 'var(--purple)',
-            borderRadius: '3px'
-          }} />
-        </div>
+    <Link href={`/share?id=${id.toString()}`} className="pa-card">
+      <div className="pa-card-head">
+        <h3>{share.name}</h3>
+        <span className={`pa-chip pa-chip-${status}`}>{STATUS_LABEL[status] || status}</span>
       </div>
 
-      <div style={{ fontSize: '13px', color: 'var(--muted)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--surface2)' }}>
+      <div className="pa-amounts">
+        <strong>{formatUSDT(share.totalReceived)}</strong>
+        <span>/ {formatUSDT(share.targetAmount)} USDT</span>
+      </div>
+      <div className="pa-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Funding progress">
+        <div style={{ width: `${progress}%` }} />
+      </div>
+      <div className="pa-progress-label">{progress}% funded</div>
+
+      <dl className="pa-meta">
         <div>
-          <span>Members:</span> <span style={{ color: 'var(--text)' }}>{share.members.length}</span>
+          <dt>Members</dt>
+          <dd>{share.members.length}</dd>
         </div>
         <div>
-          <span>Phase 2 Validations:</span> <span style={{ color: 'var(--text)' }}>{Number(share.currentValidations)} / {Number(share.threshold)}</span>
+          <dt>Approvals</dt>
+          <dd>
+            {Number(share.currentValidations)} / {Number(share.threshold)}
+          </dd>
         </div>
-        {userAddress && (
-          <div style={{ gridColumn: 'span 2', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--bg)', padding: '8px 12px', borderRadius: '6px', marginTop: '4px' }}>
-            <span>My Contribution:</span> 
-            <span style={{ color: 'var(--purple)', fontWeight: 'bold', fontSize: '14px' }}>{formatUSDT(myContribution || BigInt(0))} USDT</span>
-          </div>
-        )}
-      </div>
-      </div>
+        <div className="pa-meta-wide">
+          <dt>Deadline</dt>
+          <dd>{formatDeadline(share.deadline, status)}</dd>
+        </div>
+      </dl>
+
+      {userAddress && (
+        <div className="pa-mine">
+          <span>My contribution</span>
+          <strong>{formatUSDT(myContribution || BigInt(0))} USDT</strong>
+        </div>
+      )}
+      <span className="pa-open">Open pool →</span>
     </Link>
   );
 }
