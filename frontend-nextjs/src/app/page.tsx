@@ -155,6 +155,17 @@ export default function Home() {
               </a>
             </div>
           </div>
+          <p style={{ textAlign: 'center', marginTop: '18px', fontSize: '13px', color: 'var(--muted)' }}>
+            Featured on BSC News:{' '}
+            <a
+              href="https://bsc.news/sponsored/pershare-live-bnb-chain-group-pools"
+              target="_blank"
+              rel="noreferrer"
+              className="ps-link"
+            >
+              Pool Money as a Group, Pay Only When the Group Agrees ↗
+            </a>
+          </p>
         </div>
       </section>
 
