@@ -1,0 +1,51 @@
+# PerShare
+
+> PerShare is a non-custodial group pooling protocol on BNB Chain. Up to 50 members deposit USDT into an audited smart contract, and the money goes to the agreed destination only when enough members validate. If the target or the vote fails before the deadline, every member claims a 100% refund with zero fee. The app is live at https://www.pershare.org/app.
+
+## What it is for
+- Co-funding a purchase as a group: a presale allocation, an OTC deal, a shared investment, where whatever comes back is shared pro-rata.
+- Splitting one payment to a service provider, an auditor or a vendor between several people.
+- Any group pot where nobody should hold the money alone.
+
+## How a pool works
+1. The creator sets the USDT target, the deadline, the destination address, the validation threshold and the fixed list of up to 50 member wallets.
+2. Members deposit USDT into the contract. Every deposit is recorded on-chain.
+3. Once the target is met, members validate the transfer. When the threshold is reached, the USDT goes to the destination.
+4. If the target is missed or the group does not reach the threshold before the deadline, each member withdraws their full deposit.
+5. Tokens returned to the pool are split pro-rata between the members.
+The member list cannot be changed after creation, by members or by our team.
+
+## Fees
+- Creating a pool and depositing: 0% (only BNB Chain gas).
+- Success fee only when the group approves the payout: 0.5% (Social), 1% (Standard) or 2% (Premium).
+- Cancelled or expired pool: 100% refunded, zero fee.
+
+## Contracts (BNB Smart Chain, chain id 56)
+- PerShare, Social tier (0.5%): 0x646D044703a80E424E20fe78d10ED624383Fa303
+- PerShare, Standard tier (1%): 0x35B4BAf4Af02151A76e4e00eA3411EDe495f463a
+- PerShare, Premium tier (2%): 0xCA962143652fC02476501f5d32901E5aaaC9F1aD
+- Owner, JoobEscrow 3-of-5 Safe multisig: 0x872F979aa868145bE3c3A6EA787614BE2A18C7f7
+Audited by SpyWolf: https://spywolf.co/audits/PerShare_Audit.pdf
+The emergency pause can only halt interactions. It can never seize or redirect funds.
+
+## Main pages
+- App: https://www.pershare.org/app
+- How pools work: https://www.pershare.org/how-pools-work
+- Security and audit: https://www.pershare.org/security
+- FAQ: https://www.pershare.org/faq
+- Whitepaper: https://www.pershare.org/whitepaper
+- Roadmap: https://www.pershare.org/roadmap
+- Risks: https://www.pershare.org/risks
+
+## Joob ecosystem
+- PerShare is built by the JoobEscrow team, next to JoobEscrow, the non-custodial escrow for paying one person: https://www.joobescrow.com (see https://www.joobescrow.com/llms.txt).
+- There is no PerShare token. Both apps share one token, JOOB, which will serve as the utility token for fee reductions across JoobEscrow and PerShare, governance, and staking.
+- Co-funded escrow (a group pool paying into a JoobEscrow deal) is planned for PerShare V2 and JoobEscrow V5, after a dedicated audit. It is not live yet.
+- BSC News press release: https://bsc.news/sponsored/pershare-live-bnb-chain-group-pools
+
+## Official channels
+- Website: https://www.pershare.org
+- X: https://x.com/joobescrow
+- Telegram announcements: https://t.me/joobescrow_channel
+- Telegram community: https://t.me/joobescrow_group
+We never ask for a seed phrase and never ask anyone to connect a wallet inside Telegram.
